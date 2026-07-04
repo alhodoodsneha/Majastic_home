@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_inspection_team_member,inspection.team.member,model_inspection_team_member,,1,1,1,1
+access_design_team_member,design.team.member,model_design_team_member,,1,1,1,1
+access_sales_discount_approval,sales.discount.approval,model_sales_discount_approval,,1,1,1,1
+access_sale_verified_line,sale.verified.line,model_sale_verified_line,,1,1,1,1
+access_inspection_attachment,inspection.attachment,model_inspection_attachment,,1,1,1,1
+access_design_attachment,design.attachment,model_design_attachment,,1,1,1,1
+access_sale_approve_configuration,sale.approve.configuration,model_sale_approve_configuration,,1,1,1,1
+access_sale_approve_wizard,sale.approve.wizard,model_sale_approve_wizard,,1,1,1,1
+access_sale_approve_wizard_line,sale.approve.wizard.line,model_sale_approve_wizard_line,,1,1,1,1
+access_crm_lead_inspection_user,crm.lead.inspection.user,crm.model_crm_lead,majastic_homes.group_inspection_user,1,1,1,0
+access_crm_lead_inspection_manager,crm.lead.inspection.manager,crm.model_crm_lead,majastic_homes.group_inspection_manager,1,1,1,0
+access_crm_lead_design_user,crm.lead.design.user,crm.model_crm_lead,majastic_homes.group_design_user,1,1,1,0
+access_crm_lead_design_manager,crm.lead.design.manager,crm.model_crm_lead,majastic_homes.group_design_manager,1,1,1,0

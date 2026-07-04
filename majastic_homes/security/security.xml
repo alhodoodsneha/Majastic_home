@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+     <record model="ir.module.category" id="module_project_team_category">
+        <field name="name">Project Team</field>
+        <field name="sequence">95</field>
+    </record>
+
+     <!--    Inspection User Group-->
+      <record model="res.groups.privilege" id="res_groups_privilege_inspection_category">
+        <field name="name">Inspection</field>
+        <field name="sequence">4</field>
+        <field name="category_id" ref="module_project_team_category"/>
+    </record>
+
+
+    <record model="res.groups" id="group_inspection_user">
+        <field name="name">Inspection User</field>
+        <field name="comment">Can view their Inspection User.</field>
+        <field name="privilege_id" ref="res_groups_privilege_inspection_category"/>
+    </record>
+
+    <record model="res.groups" id="group_inspection_manager">
+        <field name="name">Inspection Manger</field>
+        <field name="comment">Can view their Inspection Manger.</field>
+        <field name="privilege_id" ref="res_groups_privilege_inspection_category"/>
+        <field name="implied_ids" eval="[(4, ref('majastic_homes.group_inspection_user'))]"/>
+    </record>
+
+       <!--    Design User Group-->
+     <record model="res.groups.privilege" id="res_groups_privilege_design_category">
+        <field name="name">Design</field>
+        <field name="sequence">5</field>
+        <field name="category_id" ref="module_project_team_category"/>
+    </record>
+
+    <record model="res.groups" id="group_design_user">
+        <field name="name">Design User</field>
+        <field name="comment">Can view their Design User.</field>
+         <field name="privilege_id" ref="res_groups_privilege_design_category"/>
+    </record>
+    <record model="res.groups" id="group_design_manager">
+        <field name="name">Design Manger</field>
+        <field name="comment">Can view their Design Manger.</field>
+        <field name="privilege_id" ref="res_groups_privilege_design_category"/>
+        <field name="implied_ids" eval="[(4, ref('majastic_homes.group_design_user'))]"/>
+    </record>
+
+
+     <record id="inspection_team_multi_company_rule" model="ir.rule">
+        <field name="name">Inspection Team: Multi Company</field>
+        <field name="model_id" ref="model_inspection_team_member"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+     <record id="design_team_member_multi_company_rule" model="ir.rule">
+        <field name="name">Design Team: Multi Company</field>
+        <field name="model_id" ref="model_design_team_member"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+     <record id="sale_approve_configuration_multi_company_rule" model="ir.rule">
+        <field name="name">Sales Verification : Multi Company</field>
+        <field name="model_id" ref="model_sale_approve_configuration"/>
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+
+     <record model="ir.module.category" id="module_discount_majestic_category">
+        <field name="name">Sales Configuration</field>
+        <field name="sequence">96</field>
+    </record>
+
+    <record model="res.groups.privilege" id="res_groups_privilege_discount_majestic_category">
+        <field name="name">Discount Configuration View</field>
+        <field name="sequence">4</field>
+        <field name="category_id" ref="module_discount_majestic_category"/>
+    </record>
+
+     <record model="res.groups" id="group_discount_gmanagement_level">
+          <field name="name">View Discount</field>
+          <field name="comment">User View Discount Configuration.</field>
+          <field name="privilege_id" ref="res_groups_privilege_discount_majestic_category"/>
+    </record>
+
+       <record model="res.groups.privilege" id="res_groups_privilege_discount_allow_category">
+        <field name="name">Discount Management User</field>
+        <field name="sequence">4</field>
+        <field name="category_id" ref="module_discount_majestic_category"/>
+    </record>
+
+     <record model="res.groups" id="group_discount_manager_user">
+          <field name="name">Allow Discount WithOut Approval</field>
+          <field name="comment">User Allow Discount.</field>
+          <field name="privilege_id" ref="res_groups_privilege_discount_allow_category"/>
+    </record>
+
+     <record model="res.groups.privilege" id="res_groups_sales_finnace_approver_category">
+        <field name="name">Quotation Finance Approver</field>
+        <field name="sequence">4</field>
+        <field name="category_id" ref="module_discount_majestic_category"/>
+    </record>
+
+     <record model="res.groups" id="group_sale_finance_approver_user">
+          <field name="name">Finance Approver</field>
+          <field name="comment">Finance Approver User</field>
+          <field name="privilege_id" ref="res_groups_sales_finnace_approver_category"/>
+    </record>
+
+     <record model="res.groups.privilege" id="res_groups_sales_estmation_approver_category">
+        <field name="name">Quotation Estimation Approver</field>
+        <field name="sequence">4</field>
+        <field name="category_id" ref="module_discount_majestic_category"/>
+    </record>
+
+     <record model="res.groups" id="group_sale_estimation_approver_user">
+          <field name="name">Estimation Approver</field>
+          <field name="comment">Estimation Approver User</field>
+          <field name="privilege_id" ref="res_groups_sales_estmation_approver_category"/>
+    </record>
+
+
+     <record model="res.groups.privilege" id="res_groups_sales_verification_config_category">
+        <field name="name">Configure Sale Verification</field>
+        <field name="sequence">4</field>
+        <field name="category_id" ref="module_discount_majestic_category"/>
+    </record>
+
+     <record model="res.groups" id="group_sale_verification_config_user">
+          <field name="name">View Verification Items</field>
+          <field name="comment">View Sale Verification Items</field>
+          <field name="privilege_id" ref="res_groups_sales_verification_config_category"/>
+    </record>
+
+
+
+</odoo>

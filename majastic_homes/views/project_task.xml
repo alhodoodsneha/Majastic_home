@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_task_form_inherited_majstic" model="ir.ui.view">
+        <field name="name">project.task.form.inherit.majastic</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='tag_ids']" position="after">
+                <field name="_is_inspection_task" invisible="1"/>
+                <field name="crm_lead_id"
+                       options="{'no_edit': True, 'no_create': True, 'no_open': True}"
+                       readonly="1"/>
+                <field name="_is_design_task" invisible="1"/>
+                <field name="is_design_completed" invisible="1"/>
+            </xpath>
+              <xpath expr="//field[@name='milestone_id']" position="before">
+                <field name="sequence_code" readonly="1"/>
+            </xpath>
+            <xpath expr="//page[@name='description_page']" position="after">
+                <page name="inspection_attachment_ids" string="Attachment"
+                      invisible="_is_inspection_task == False">
+                    <field name="inspection_attachment_ids" widget="one2many"
+                           readonly="is_completed == True">
+                        <list string="Inspection" editable="bottom"
+                              readonly="is_completed == True">
+                            <field name="task_id" column_invisible="1"/>
+                            <field name="is_completed" column_invisible="1"/>
+                            <field name="description"
+                                   readonly="is_completed == True"/>
+                            <field name="images" widget="image"
+                                   readonly="is_completed == True"/>
+                        </list>
+                    </field>
+                </page>
+                <page name="design_attachment_ids" string="Attachment"
+                      invisible="_is_design_task == False">
+                    <field name="design_attachment_ids" widget="one2many"
+                           readonly="is_design_completed == True">
+                        <list string="Design" editable="bottom"
+                              readonly="is_design_completed == True">
+                            <field name="task_id" column_invisible="1"/>
+                            <field name="is_design_completed"
+                                   column_invisible="1"/>
+                            <field name="description"
+                                   readonly="is_design_completed == True"/>
+                            <field name="images" widget="image"
+                                   readonly="is_design_completed == True"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+             <xpath expr="//field[@name='stage_id']" position="before">
+                <button name="action_completed_inspection" string="Completed"
+                        type="object" class="oe_highlight" data-hotkey="o"
+                        invisible="_is_inspection_task == False or is_completed == True"/>
+                 <button name="%(action_report_inspection_task)d"
+                        string="Inspection Report"
+                        type="action"
+                        class="btn-primary"
+                        invisible="_is_inspection_task == False"
+                />
+                  <button name="action_completed_design" string="Completed"
+                        type="object" class="oe_highlight" data-hotkey="o"
+                        invisible="_is_design_task == False or is_design_completed == True"/>
+             </xpath>
+        </field>
+    </record>
+
+
+     <record id="action_inspection_task" model="ir.actions.act_window">
+        <field name="name">Inspection Task</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="project.view_task_search_form"/>
+        <field name="domain">[('_is_inspection_task', '=', True)]</field>
+        <field name="context">{'default__is_inspection_task':
+            True,'search_default_open_tasks':
+            1,'create': False,'delete': False,}
+        </field>
+        <field name="help" type="html">
+            <p>View Inspection Task</p>
+        </field>
+    </record>
+
+
+     <record id="action_design_task" model="ir.actions.act_window">
+        <field name="name">Design Task</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="project.view_task_search_form"/>
+        <field name="domain">[('_is_design_task', '=', True)]</field>
+        <field name="context">{'default__is_design_task': True,'search_default_open_tasks': 1,'create': False,'delete': False,}
+        </field>
+        <field name="help" type="html">
+            <p>View Design Task</p>
+        </field>
+    </record>
+
+    <menuitem
+            name="Design Task"
+            id="menu_design_task"
+            action="action_design_task"
+            parent="project.menu_main_pm"
+            groups="majastic_homes.group_design_user,majastic_homes.group_design_manager"
+            sequence="8"
+    />
+
+     <menuitem
+            name="Inspection Task"
+            id="menu_inspection_task"
+            action="action_inspection_task"
+            parent="project.menu_main_pm"
+            groups="majastic_homes.group_inspection_user,majastic_homes.group_inspection_manager"
+            sequence="8"
+    />
+
+      <menuitem
+            name="Design"
+            id="menu_design_main_task"
+            action="action_design_task"
+            web_icon="majastic_homes,static/description/icont.png"
+            groups="majastic_homes.group_design_user,majastic_homes.group_design_manager"
+            sequence="8"
+    />
+
+     <menuitem
+            name="Inspection"
+            id="menu_inspection_main_task"
+            action="action_inspection_task"
+            web_icon="majastic_homes,static/description/icon.png"
+            groups="majastic_homes.group_inspection_user,majastic_homes.group_inspection_manager"
+            sequence="8"
+    />
+
+
+</odoo>

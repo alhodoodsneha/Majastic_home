@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sales_discount_approval_form" model="ir.ui.view">
+        <field name="name">sales.discount.approval.form</field>
+        <field name="model">sales.discount.approval</field>
+        <field name="arch" type="xml">
+            <form string="Sales Discount Approval">
+                <sheet>
+                    <group>
+                        <field name="user_ids" required="1" widget="many2many_tags"/>
+                        <field name="company_id" required="1"/>
+                         <field name="created_by" required="1" readonly="1"/>
+                    </group>
+                    <group string="Discount Approval">
+                        <field name="self_from" required="1"/>
+                        <field name="approver_id" required="1"/>
+                    </group>
+                    <group>
+                        <field name="active" invisible="1"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_list_sales_discount_approval" model="ir.ui.view">
+        <field name="name">sales.discount.approval.list.view</field>
+        <field name="model">sales.discount.approval</field>
+        <field name="arch" type="xml">
+            <list string="Sales Discount Approval" create="1" delete="1">
+                <field name="user_ids" widget="many2many_tags"/>
+                <field name="created_by"/>
+                <field name="company_id"/>
+                <field name="approver_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_sales_discount_approval" model="ir.actions.act_window">
+        <field name="name">Sales Discount Approval</field>
+        <field name="res_model">sales.discount.approval</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_list_sales_discount_approval"/>
+        <field name="context"></field>
+        <field name="help" type="html">
+            <p>
+                Create and manage your Sales Discount
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_sales_discount_approval"
+              name="Discount Approval Configuration"
+              parent="sale.menu_sale_config"
+              sequence="10"
+              groups="majastic_homes.group_discount_gmanagement_level"
+              action="action_sales_discount_approval"/>
+</odoo>
